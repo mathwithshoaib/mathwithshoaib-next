@@ -37,7 +37,7 @@ async function api(path) {
   return res.json();
 }
 
-const WEEK_COUNT = 14;
+const WEEK_COUNT = 16;
 const WEEKS = Array.from({ length: WEEK_COUNT }, (_, i) => i + 1);
 
 // Scanned copy of the course textbook — linked from the Textbook quick-fact
@@ -186,6 +186,7 @@ RECITATIONS[10] = { slides: 'https://canva.link/0bjef8835s0i1cl', notes: null };
 RECITATIONS[11] = { slides: '/recitations/calc1-fa26-week12.html', notes: null };
 RECITATIONS[12] = { slides: '/recitations/calc1-fa26-week13.html', notes: null };
 RECITATIONS[13] = { slides: '/recitations/calc1-fa26-week14.html', notes: null };
+RECITATIONS[14] = { slides: '/recitations/calc1-fa26-week15.html', notes: null };
 
 // Supplementary topic notes that don't belong to any specific week or
 // instructor's column — an extra topic covered outside the normal weekly
@@ -194,7 +195,6 @@ RECITATIONS[13] = { slides: '/recitations/calc1-fa26-week14.html', notes: null }
 const EXTRA_NOTES = [
   { title: "Newton's Method", href: 'https://drive.google.com/file/d/1Qc4sHc1mneDkNHhmtWHJLLrtT1qPMrPi/view?usp=sharing' },
   { title: 'Quick Revision: Sections 2.5, 2.6, 3.1, 3.2', href: 'https://canva.link/i8axqfyup749qcm' },
-  { title: 'Recitation: Section 6.1', href: '/recitations/calc1-fa26-week15.html' },
 ];
 
 // 14-week outline, straight from the syllabus's Course Overview table.
