@@ -187,6 +187,7 @@ RECITATIONS[11] = { slides: '/recitations/calc1-fa26-week12.html', notes: null }
 RECITATIONS[12] = { slides: '/recitations/calc1-fa26-week13.html', notes: null };
 RECITATIONS[13] = { slides: '/recitations/calc1-fa26-week14.html', notes: null };
 RECITATIONS[14] = { slides: '/recitations/calc1-fa26-week15.html', notes: null };
+RECITATIONS[15] = { slides: '/recitations/calc1-fa26-week16.html', notes: null };
 
 // Supplementary topic notes that don't belong to any specific week or
 // instructor's column — an extra topic covered outside the normal weekly
