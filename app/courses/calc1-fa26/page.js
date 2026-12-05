@@ -76,6 +76,17 @@ const LECTURE_NOTES = {
     if (i === 3) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-IV.pdf';
     if (i === 4) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-V.pdf';
     if (i === 5) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VI.pdf';
+    if (i === 6) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VII.pdf';
+    // Week VIII came as 2 separate PDFs instead of 1 combined file.
+    if (i === 7) return [
+      { href: 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII.pdf', label: 'P1' },
+      { href: 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII-2.pdf', label: 'P2' },
+    ];
+    if (i === 8) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-IX.pdf';
+    if (i === 9) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-X.pdf';
+    // Weeks XI and XII were covered in one combined file.
+    if (i === 10) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
+    if (i === 11) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
     return v;
   }),
   'Dr. Omer Khawar Malik': Array(WEEK_COUNT).fill(null),
@@ -116,6 +127,13 @@ ADNAN_LECTURE_LINKS[10] = { href: 'http://web.lums.edu.pk/~adnan.khan/classes/cl
 ADNAN_LECTURE_LINKS[11] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec13WkBk.pdf';
 ADNAN_LECTURE_LINKS[12] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec13WkBk-New.pdf';
 ADNAN_LECTURE_LINKS[13] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec14WkBk.pdf';
+ADNAN_LECTURE_LINKS[14] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec15WkBk-New.pdf';
+ADNAN_LECTURE_LINKS[15] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec16WkBk.pdf';
+ADNAN_LECTURE_LINKS[16] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec17WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[17] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec18WkBk.pdf';
+ADNAN_LECTURE_LINKS[18] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec19WkBkNonSSE.pdf';
+// No Lecture 20 — class was cancelled in lieu of Midterm II.
+ADNAN_LECTURE_LINKS[19] = { href: null, label: 'No class (Exam II)' };
 
 // One lecture-notes table cell. Adnan Khan's column shows 2 small labeled
 // links (Lec-N / Lec-N+1) instead of the single "View" link everyone else
@@ -137,9 +155,21 @@ function LectureNoteCell({ person, week }) {
       </div>
     );
   }
-  const href = lectureNotesFor(person.name)[week - 1];
-  return href
-    ? <Link href={href} target="_blank" rel="noopener noreferrer" style={linkStyle}>View</Link>
+  const entry = lectureNotesFor(person.name)[week - 1];
+  // Most weeks are a single combined PDF ("View"); a week split across
+  // multiple files (e.g. Week VIII) is an array of { href, label } instead,
+  // rendered the same multi-link way as Adnan Khan's column above.
+  if (Array.isArray(entry)) {
+    return (
+      <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+        {entry.map((part, j) => (part.href
+          ? <Link key={j} href={part.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>{part.label}</Link>
+          : <span key={j} className="c26-soon">{part.label}</span>))}
+      </div>
+    );
+  }
+  return entry
+    ? <Link href={entry} target="_blank" rel="noopener noreferrer" style={linkStyle}>View</Link>
     : <span className="c26-soon">Coming soon</span>;
 }
 
