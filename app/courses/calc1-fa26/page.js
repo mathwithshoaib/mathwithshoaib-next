@@ -45,10 +45,10 @@ const WEEKS = Array.from({ length: WEEK_COUNT }, (_, i) => i + 1);
 const TEXTBOOK_PDF_URL = 'https://drive.google.com/file/d/1PmtGq0ybYqNtEFf68rVasmQv3e6d_xYN/view?usp=sharing';
 
 // Weekly problem sets — lives as its own column in the Lecture Notes table
-// (see ProblemSetCell below), one row per week, 16 total to cover the full
-// term beyond the 14 syllabus weeks. Add { href, solutionHref } as each set
-// (and later its solution) goes up; an empty entry just stays greyed out.
-const PROBLEM_SET_COUNT = 16;
+// (see ProblemSetCell below), one row per week, 15 total to match how long
+// the term actually ran. Add { href, solutionHref } as each set (and later
+// its solution) goes up; an empty entry just stays greyed out.
+const PROBLEM_SET_COUNT = 15;
 const PROBLEM_SET_WEEKS = Array.from({ length: PROBLEM_SET_COUNT }, (_, i) => i + 1);
 const PROBLEM_SETS = Array(PROBLEM_SET_COUNT).fill(null).map((v, i) => {
   if (i === 0) return { href: 'https://drive.google.com/file/d/1E3VlkDSu2A8isMdux8XA5ixZvlR3KRLD/view?usp=sharing', solutionHref: 'https://drive.google.com/file/d/1hWpGkcPXREaYb5Jxpu19QAyshye9i-v3/view?usp=sharing' };
@@ -59,7 +59,7 @@ const PROBLEM_SETS = Array(PROBLEM_SET_COUNT).fill(null).map((v, i) => {
   if (i === 5) return { href: null, solutionHref: null, missed: true };
   if (i === 6) return { href: 'https://drive.google.com/file/d/1C0YNv5jaMBqZWH1eHAzbEGCGfRkiYpAX/view?usp=sharing', solutionHref: 'https://drive.google.com/file/d/12pw6JM2NO00wxYd-_Cqtj3qPQcxd9R_o/view?usp=sharing' };
   if (i === 7) return { href: 'https://drive.google.com/file/d/1Jp5J3tUviQ_qDso6e2UxKQPXPfb4pCoO/view?usp=sharing', solutionHref: null };
-  if (i === 9) return { href: null, solutionHref: null, missed: true };
+  // Week 10 itself is a merged "Missed" row below, so no per-cell entry needed.
   return { href: null, solutionHref: null };
 });
 
@@ -81,12 +81,13 @@ const LECTURE_NOTES = {
     // Week VIII's 2nd PDF was actually Week IX's note, filed under the wrong week.
     if (i === 7) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII.pdf';
     if (i === 8) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII-2.pdf';
-    if (i === 9) return { missed: true };
+    // Week 10 itself is a merged "Missed" row below, so no per-cell entry needed.
     if (i === 10) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-IX.pdf';
     if (i === 11) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-X.pdf';
     // Weeks XIII and XIV were covered in one combined file.
     if (i === 12) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
     if (i === 13) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
+    if (i === 14) return { label: 'Revision' };
     return v;
   }),
   'Dr. Omer Khawar Malik': Array(WEEK_COUNT).fill(null),
@@ -131,17 +132,19 @@ ADNAN_LECTURE_LINKS[14] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Ca
 ADNAN_LECTURE_LINKS[15] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec16WkBk.pdf';
 ADNAN_LECTURE_LINKS[16] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec17WkBkNonSSE.pdf';
 ADNAN_LECTURE_LINKS[17] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec18WkBk.pdf';
-ADNAN_LECTURE_LINKS[18] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec19WkBkNonSSE.pdf';
+// Week 10 is now a merged "Missed" row (see MISSED_LECTURE_WEEKS below), so
+// Lecture 19 onward each moved one week later than originally posted.
+ADNAN_LECTURE_LINKS[20] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec19WkBkNonSSE.pdf';
 // No Lecture 20 — class was cancelled in lieu of Midterm II.
-ADNAN_LECTURE_LINKS[19] = { href: null, label: 'No class (Exam II)' };
-ADNAN_LECTURE_LINKS[20] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec21WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[21] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec22WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[22] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec23WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[23] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec24WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[24] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec25WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[25] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec26WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[26] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec27WkBkNonSSE.pdf';
-ADNAN_LECTURE_LINKS[27] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec28WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[21] = { href: null, label: 'No class (Exam II)' };
+ADNAN_LECTURE_LINKS[22] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec21WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[23] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec22WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[24] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec23WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[25] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec24WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[26] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec25WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[27] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec26WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[28] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec27WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[29] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec28WkBkNonSSE.pdf';
 
 // One lecture-notes table cell. Adnan Khan's column shows 2 small labeled
 // links (Lec-N / Lec-N+1) instead of the single "View" link everyone else
@@ -176,13 +179,20 @@ function LectureNoteCell({ person, week }) {
       </div>
     );
   }
-  if (entry && typeof entry === 'object' && entry.missed) {
-    return <span className="c26-soon">Missed</span>;
+  // A plain { label } entry is a placeholder row with no file — "Revision",
+  // or anything similar that isn't a real link.
+  if (entry && typeof entry === 'object' && entry.label) {
+    return <span className="c26-soon">{entry.label}</span>;
   }
   return entry
     ? <Link href={entry} target="_blank" rel="noopener noreferrer" style={linkStyle}>View</Link>
     : <span className="c26-soon">Coming soon</span>;
 }
+
+// Week(s) with no class at all for the Lecture Notes/Problem Sets table —
+// rendered as one merged "Missed" row spanning every column, same highlighted
+// treatment as an off week in the Recitation resources table below.
+const MISSED_LECTURE_WEEKS = [10];
 
 // Instructors listed here are hidden from the Lecture Notes table (matched
 // tolerantly via normName) — Dr. Omer Khawar Malik isn't sharing notes, so
@@ -224,8 +234,8 @@ RECITATIONS[5] = { slides: 'https://canva.link/6ydl8jztadynubm', notes: null };
 // by one against the old numbering (old Week 8 is now Week 7, etc.).
 RECITATIONS[6] = { slides: 'https://canva.link/mrumyrcyp7fh5u2', notes: null };
 RECITATIONS[7] = { slides: 'https://canva.link/qw2w19w6fo2vojz', notes: null };
-RECITATIONS[8] = { slides: null, notes: null, offWeek: true };
-RECITATIONS[9] = { slides: 'https://canva.link/0bjef8835s0i1cl', notes: null };
+RECITATIONS[8] = { slides: 'https://canva.link/0bjef8835s0i1cl', notes: null };
+RECITATIONS[9] = { slides: null, notes: null, offWeek: true };
 RECITATIONS[10] = { slides: '/recitations/calc1-fa26-week12.html', notes: null };
 RECITATIONS[11] = { slides: '/recitations/calc1-fa26-week13.html', notes: null };
 RECITATIONS[12] = { slides: '/recitations/calc1-fa26-week14.html', notes: null };
@@ -305,6 +315,7 @@ export default function Calc1Fa26() {
   const instructors = roster?.instructors || [];
   const tfs = roster?.tfs || [];
   const tas = roster?.tas || [];
+  const lectureNoteInstructors = instructors.filter((p) => !HIDDEN_LECTURE_NOTE_INSTRUCTORS.some((n) => normName(n) === normName(p.name)));
 
   return (
     <>
@@ -504,24 +515,30 @@ export default function Calc1Fa26() {
                     <thead>
                       <tr>
                         <th>Week</th>
-                        {instructors
-                          .filter((p) => !HIDDEN_LECTURE_NOTE_INSTRUCTORS.some((n) => normName(n) === normName(p.name)))
-                          .map((p) => <th key={p.id}>{p.name}</th>)}
+                        {lectureNoteInstructors.map((p) => <th key={p.id}>{p.name}</th>)}
                         <th>Weekly Problem Sets</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {PROBLEM_SET_WEEKS.map((w) => (
-                        <tr key={w}>
-                          <td style={{ whiteSpace: 'nowrap', color: 'var(--text2)' }}>Week {w}</td>
-                          {instructors
-                            .filter((p) => !HIDDEN_LECTURE_NOTE_INSTRUCTORS.some((n) => normName(n) === normName(p.name)))
-                            .map((p) => (
+                      {PROBLEM_SET_WEEKS.map((w) => {
+                        if (MISSED_LECTURE_WEEKS.includes(w)) {
+                          return (
+                            <tr key={w} className="c26-off-row">
+                              <td style={{ whiteSpace: 'nowrap' }}>Week {w}</td>
+                              <td colSpan={lectureNoteInstructors.length + 1}>Missed</td>
+                            </tr>
+                          );
+                        }
+                        return (
+                          <tr key={w}>
+                            <td style={{ whiteSpace: 'nowrap', color: 'var(--text2)' }}>Week {w}</td>
+                            {lectureNoteInstructors.map((p) => (
                               <td key={p.id}><LectureNoteCell person={p} week={w} /></td>
                             ))}
-                          <td><ProblemSetCell week={w} /></td>
-                        </tr>
-                      ))}
+                            <td><ProblemSetCell week={w} /></td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
