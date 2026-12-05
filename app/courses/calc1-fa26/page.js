@@ -338,7 +338,8 @@ export default function Calc1Fa26() {
                    border: 1px solid rgba(232,160,32,.4); border-radius: var(--radius); padding: 24px 28px;
                    background: linear-gradient(135deg, var(--amber-lt) 0%, transparent 100%); }
         .c26-resources-cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-        .c26-table-scroll { overflow-x: auto; }
+        .c26-table-scroll { overflow-x: auto; scrollbar-width: none; }
+        .c26-table-scroll::-webkit-scrollbar { display: none; }
         .c26-table { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 360px; }
         .c26-table th { text-align: left; font-family: var(--fm); font-size: .6rem; letter-spacing: .07em; text-transform: uppercase;
                         color: var(--text3); padding: 6px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
