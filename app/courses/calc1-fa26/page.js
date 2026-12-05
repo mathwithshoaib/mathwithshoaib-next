@@ -134,6 +134,14 @@ ADNAN_LECTURE_LINKS[17] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Ca
 ADNAN_LECTURE_LINKS[18] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec19WkBkNonSSE.pdf';
 // No Lecture 20 — class was cancelled in lieu of Midterm II.
 ADNAN_LECTURE_LINKS[19] = { href: null, label: 'No class (Exam II)' };
+ADNAN_LECTURE_LINKS[20] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec21WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[21] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec22WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[22] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec23WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[23] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec24WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[24] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec25WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[25] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec26WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[26] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec27WkBkNonSSE.pdf';
+ADNAN_LECTURE_LINKS[27] = 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Lec28WkBkNonSSE.pdf';
 
 // One lecture-notes table cell. Adnan Khan's column shows 2 small labeled
 // links (Lec-N / Lec-N+1) instead of the single "View" link everyone else
