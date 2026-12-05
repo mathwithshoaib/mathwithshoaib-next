@@ -37,7 +37,7 @@ async function api(path) {
   return res.json();
 }
 
-const WEEK_COUNT = 16;
+const WEEK_COUNT = 15;
 const WEEKS = Array.from({ length: WEEK_COUNT }, (_, i) => i + 1);
 
 // Scanned copy of the course textbook — linked from the Textbook quick-fact
@@ -59,6 +59,7 @@ const PROBLEM_SETS = Array(PROBLEM_SET_COUNT).fill(null).map((v, i) => {
   if (i === 5) return { href: null, solutionHref: null, missed: true };
   if (i === 6) return { href: 'https://drive.google.com/file/d/1C0YNv5jaMBqZWH1eHAzbEGCGfRkiYpAX/view?usp=sharing', solutionHref: 'https://drive.google.com/file/d/12pw6JM2NO00wxYd-_Cqtj3qPQcxd9R_o/view?usp=sharing' };
   if (i === 7) return { href: 'https://drive.google.com/file/d/1Jp5J3tUviQ_qDso6e2UxKQPXPfb4pCoO/view?usp=sharing', solutionHref: null };
+  if (i === 9) return { href: null, solutionHref: null, missed: true };
   return { href: null, solutionHref: null };
 });
 
@@ -77,16 +78,15 @@ const LECTURE_NOTES = {
     if (i === 4) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-V.pdf';
     if (i === 5) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VI.pdf';
     if (i === 6) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VII.pdf';
-    // Week VIII came as 2 separate PDFs instead of 1 combined file.
-    if (i === 7) return [
-      { href: 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII.pdf', label: 'P1' },
-      { href: 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII-2.pdf', label: 'P2' },
-    ];
-    if (i === 8) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-IX.pdf';
-    if (i === 9) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-X.pdf';
-    // Weeks XI and XII were covered in one combined file.
-    if (i === 10) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
-    if (i === 11) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
+    // Week VIII's 2nd PDF was actually Week IX's note, filed under the wrong week.
+    if (i === 7) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII.pdf';
+    if (i === 8) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-VIII-2.pdf';
+    if (i === 9) return { missed: true };
+    if (i === 10) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-IX.pdf';
+    if (i === 11) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-X.pdf';
+    // Weeks XIII and XIV were covered in one combined file.
+    if (i === 12) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
+    if (i === 13) return 'http://web.lums.edu.pk/~adnan.khan/classes/classes/Cal1/Week-XI.pdf';
     return v;
   }),
   'Dr. Omer Khawar Malik': Array(WEEK_COUNT).fill(null),
@@ -176,6 +176,9 @@ function LectureNoteCell({ person, week }) {
       </div>
     );
   }
+  if (entry && typeof entry === 'object' && entry.missed) {
+    return <span className="c26-soon">Missed</span>;
+  }
   return entry
     ? <Link href={entry} target="_blank" rel="noopener noreferrer" style={linkStyle}>View</Link>
     : <span className="c26-soon">Coming soon</span>;
@@ -216,16 +219,18 @@ RECITATIONS[2] = { slides: 'https://canva.link/fa26-w3-cal-1-recitation', notes:
 RECITATIONS[3] = { slides: 'https://canva.link/fa26-w4-cal-1-recitation', notes: '/courses/calc1-fa26/video-resources', notesLabel: 'Videos →' };
 RECITATIONS[4] = { slides: 'https://canva.link/1m9oe4zocopurvm', notes: null };
 RECITATIONS[5] = { slides: 'https://canva.link/6ydl8jztadynubm', notes: null };
-RECITATIONS[6] = { slides: null, notes: null, slidesMissed: true };
-RECITATIONS[7] = { slides: 'https://canva.link/mrumyrcyp7fh5u2', notes: null };
-RECITATIONS[8] = { slides: 'https://canva.link/qw2w19w6fo2vojz', notes: null };
-RECITATIONS[9] = { slides: null, notes: null, offWeek: true };
-RECITATIONS[10] = { slides: 'https://canva.link/0bjef8835s0i1cl', notes: null };
-RECITATIONS[11] = { slides: '/recitations/calc1-fa26-week12.html', notes: null };
-RECITATIONS[12] = { slides: '/recitations/calc1-fa26-week13.html', notes: null };
-RECITATIONS[13] = { slides: '/recitations/calc1-fa26-week14.html', notes: null };
-RECITATIONS[14] = { slides: '/recitations/calc1-fa26-week15.html', notes: null };
-RECITATIONS[15] = { slides: '/recitations/calc1-fa26-week16.html', notes: null };
+// Week 7's recitation never happened (no slides), so that week is dropped
+// entirely rather than shown as a gap — every week from here on shifts up
+// by one against the old numbering (old Week 8 is now Week 7, etc.).
+RECITATIONS[6] = { slides: 'https://canva.link/mrumyrcyp7fh5u2', notes: null };
+RECITATIONS[7] = { slides: 'https://canva.link/qw2w19w6fo2vojz', notes: null };
+RECITATIONS[8] = { slides: null, notes: null, offWeek: true };
+RECITATIONS[9] = { slides: 'https://canva.link/0bjef8835s0i1cl', notes: null };
+RECITATIONS[10] = { slides: '/recitations/calc1-fa26-week12.html', notes: null };
+RECITATIONS[11] = { slides: '/recitations/calc1-fa26-week13.html', notes: null };
+RECITATIONS[12] = { slides: '/recitations/calc1-fa26-week14.html', notes: null };
+RECITATIONS[13] = { slides: '/recitations/calc1-fa26-week15.html', notes: null };
+RECITATIONS[14] = { slides: '/recitations/calc1-fa26-week16.html', notes: null };
 
 // Supplementary topic notes that don't belong to any specific week or
 // instructor's column — an extra topic covered outside the normal weekly
