@@ -130,6 +130,10 @@ export default function ExamResultsBox() {
     }
   };
 
+  // Hidden entirely while the admin switch is off (same as the seating box);
+  // stays rendered while loading so the page doesn't jump.
+  if (status && !status.active) return null;
+
   return (
     <div className="resbox">
       <style>{`
@@ -167,7 +171,7 @@ export default function ExamResultsBox() {
       <p className="resbox-sub">
         {status?.active
           ? `Enter your LUMS ID to see your marks for ${(status.exams || [status.exam]).join(' & ')}.`
-          : status === null ? 'Loading…' : "Results haven't been released yet."}
+          : 'Loading…'}
       </p>
 
       {stage === 'id' && (
