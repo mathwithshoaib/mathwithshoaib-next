@@ -89,17 +89,7 @@ const EXAM_SCHEDULE = [
     duration: '3 hours', spec: 'No notes · No books · No AI',
     venueNote: 'Venues and the seating plan will be uploaded closer to the exam.',
     syllabus: {
-      structure: {
-        totalMarks: 100,
-        rows: [
-          { part: 'Part A', details: '20 MCQs × 2 marks each — comprehensive (the entire course)', marks: 40 },
-          { part: 'Part B · Q1', details: 'Long question — from the Midterm I syllabus', marks: 15 },
-          { part: 'Part B · Q2', details: 'Long question — from the Midterm II syllabus', marks: 15 },
-          { part: 'Part B · Q3', details: 'Long question — from the Post-Midterm II syllabus', marks: 15 },
-          { part: 'Part B · Q4', details: 'Long question — from the Post-Midterm II syllabus', marks: 15 },
-        ],
-      },
-      note: 'Part A is comprehensive (the entire course). Part B, Questions 1 & 2 draw from the Midterm I and Midterm II syllabi (recapped further down); Questions 3 & 4 draw from the Post-Midterm II syllabus below — the material covered since Midterm II.',
+      note: 'The final is comprehensive: it covers the Midterm I and Midterm II syllabi (recapped further down) plus the Post-Midterm II syllabus below — the material covered since Midterm II.',
       textbook: {
         label: 'Textbook: Calculus for Business, Economics, and the Social and Life Sciences — Hoffmann, Bradley, Sobecki & Price',
         href: MID2_TEXTBOOK.href,
