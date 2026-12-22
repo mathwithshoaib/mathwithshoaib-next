@@ -204,7 +204,17 @@ export default function ExamsPage() {
         <span className="eyebrow">MATH 101 · Non-SSE Section · Fall 2026</span>
         <h1 style={{ fontSize: 'clamp(1.8rem,4vw,2.6rem)', margin: '6px 0 24px' }}>Exams</h1>
 
-        {/* CURRENT EXAM */}
+        {/* RESULTS — top of the page now that marks are the main concern */}
+        <div className="exm-section">
+          <ExamResultsBox />
+        </div>
+
+        {/* SEATING SEARCH (renders nothing while switched off) */}
+        <div className="exm-section">
+          <ExamSeatingBox />
+        </div>
+
+        {/* CURRENT EXAM — date + syllabus, moved below results */}
         <div className="exm-section card" style={{ padding: '24px 26px' }}>
           <div style={{ fontFamily: 'var(--fm)', fontSize: '.68rem', color: 'var(--text3)', letterSpacing: '.1em', textTransform: 'uppercase', marginBottom: '8px' }}>
             Current — {current.label}
@@ -274,16 +284,6 @@ export default function ExamsPage() {
               ))}
             </div>
           )}
-        </div>
-
-        {/* SEATING SEARCH */}
-        <div className="exm-section">
-          <ExamSeatingBox />
-        </div>
-
-        {/* RESULTS */}
-        <div className="exm-section">
-          <ExamResultsBox />
         </div>
 
         {/* UP NEXT */}
