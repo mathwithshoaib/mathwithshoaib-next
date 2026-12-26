@@ -29,6 +29,7 @@ export async function POST(req) {
       const message = cleanMessage(e?.message);
       if (!CATEGORIES.includes(category) || seen.has(category)) { results.push({ category, ok: false, error: 'Invalid category.' }); continue; }
       seen.add(category);
+      if ((settings.closed_categories || []).includes(category)) { results.push({ category, ok: false, error: 'This category is closed.' }); continue; }
       if (!message || message.length > 2000) { results.push({ category, ok: false, error: 'Write between 1 and 2000 characters.' }); continue; }
       if (SHOW_FLAG[category] && (!settings[SHOW_FLAG[category]] || !data.marks[category])) {
         results.push({ category, ok: false, error: 'No released marks in this category.' }); continue;

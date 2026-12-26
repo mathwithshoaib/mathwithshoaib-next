@@ -481,6 +481,21 @@ function SettingsTab({ settings, reload, onAuthLost }) {
       </div>
 
       <div className="pa-sec">
+        <div className="pa-h">Concern categories students can file</div>
+        <p style={{ fontSize: '.76rem', color: 'var(--text3)', margin: '0 0 6px' }}>Untick a category to close it: it disappears from the student form and existing entries in it can no longer be edited (they stay visible with any reply).</p>
+        {CATS.map((c) => {
+          const closed = (settings.closedCategories || []).includes(c.key);
+          return (
+            <div className="pa-sw" key={c.key}>
+              <span>{CAT_LABEL[c.key]}{closed && <span style={{ color: 'var(--rose)', fontSize: '.72rem', marginLeft: 8 }}>closed</span>}</span>
+              <input type="checkbox" checked={!closed} disabled={busy}
+                onChange={(e) => toggle('closedCategories', e.target.checked ? (settings.closedCategories || []).filter((x) => x !== c.key) : [...(settings.closedCategories || []), c.key])} />
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="pa-sec">
         <div className="pa-h">Usage</div>
         {!stats ? <div style={{ fontSize: '.82rem', color: 'var(--text3)' }}>Loading…</div> : (
           <>

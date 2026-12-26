@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers';
 import { sbUpdate } from '../../../../../lib/supabaseAdmin';
 import { COURSE_CODE } from '../../../../../lib/scheduleConfig';
-import { readPortalAdmin, getSettings, logAudit } from '../../../../../lib/portalAuth';
+import { readPortalAdmin, getSettings, logAudit, CATEGORIES } from '../../../../../lib/portalAuth';
 
 export async function GET() {
   const admin = await readPortalAdmin(await cookies());
@@ -11,7 +11,7 @@ export async function GET() {
   const s = await getSettings();
   return Response.json({
     admin,
-    settings: { requestsOpen: s.requests_open, showMid1: s.show_mid1, showMid2: s.show_mid2, showFinal: s.show_final, showWebwork: s.show_webwork },
+    settings: { requestsOpen: s.requests_open, showMid1: s.show_mid1, showMid2: s.show_mid2, showFinal: s.show_final, showWebwork: s.show_webwork, closedCategories: s.closed_categories || [] },
   });
 }
 
@@ -24,6 +24,7 @@ export async function PATCH(req) {
     const body = await req.json();
     const patch = {};
     for (const [k, col] of Object.entries(MAP)) if (typeof body[k] === 'boolean') patch[col] = body[k];
+    if (Array.isArray(body.closedCategories)) patch.closed_categories = [...new Set(body.closedCategories.filter((c) => CATEGORIES.includes(c)))];
     if (!Object.keys(patch).length) return Response.json({ error: 'Nothing to change.' }, { status: 400 });
     await sbUpdate('portal_settings', `course_code=eq.${COURSE_CODE}`, { ...patch, updated_at: new Date().toISOString() });
     logAudit(admin.username, 'settings', null, patch);

@@ -318,7 +318,8 @@ function MarkCard({ cat, data }) {
 /* ─── concerns: new form + existing entries ──────────────────────── */
 function Concerns({ me, reload }) {
   const existing = Object.fromEntries(me.requests.map((r) => [r.category, r]));
-  const available = CATS.filter((c) => !existing[c.key] && (c.key in me.visible ? me.visible[c.key] : true));
+  const closed = me.closedCategories || [];
+  const available = CATS.filter((c) => !existing[c.key] && !closed.includes(c.key) && (c.key in me.visible ? me.visible[c.key] : true));
 
   const [ticked, setTicked] = useState({});
   const [texts, setTexts] = useState({});
@@ -361,7 +362,7 @@ function Concerns({ me, reload }) {
         {!me.requestsOpen && <div className="pt-err" style={{ marginTop: 0 }}>The concerns window is closed — no new entries or edits right now.</div>}
 
         {me.requestsOpen && available.length === 0 && (
-          <p className="pt-sub" style={{ margin: 0 }}>You've already filed an entry in every category available to you. See them below.</p>
+          <p className="pt-sub" style={{ margin: 0 }}>There's nothing more you can file right now. Any entries you've already made are listed below.</p>
         )}
 
         {me.requestsOpen && available.length > 0 && (
@@ -394,7 +395,7 @@ function Concerns({ me, reload }) {
         <div className="pt-card">
           <h2 className="pt-h">Your entries</h2>
           <p className="pt-sub">Each category is tracked separately. Replies from staff appear here.</p>
-          {filed.map((c) => <EntryCard key={c.key} cat={c} req={existing[c.key]} open={me.requestsOpen} send={send} busy={busy} />)}
+          {filed.map((c) => <EntryCard key={c.key} cat={c} req={existing[c.key]} open={me.requestsOpen && !closed.includes(c.key)} send={send} busy={busy} />)}
         </div>
       )}
     </>
@@ -462,7 +463,7 @@ function EntryCard({ cat, req, open, send, busy }) {
         <>
           <div className="pt-readonly">{req.message}</div>
           <div style={{ fontSize: '.72rem', color: 'var(--text3)', marginTop: '8px' }}>
-            {req.locked ? 'Staff have replied — this entry is locked.' : 'The concerns window is closed.'}
+            {req.locked ? 'Staff have replied — this entry is locked.' : 'Concerns for this category are now closed.'}
           </div>
         </>
       )}

@@ -24,6 +24,7 @@ export async function GET() {
     return Response.json({
       roll, name: data.name, section: data.section,
       requestsOpen: !!settings.requests_open,
+      closedCategories: settings.closed_categories || [],
       visible, marks,
       requests: reqRows || [],
     });
