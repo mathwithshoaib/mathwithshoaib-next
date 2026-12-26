@@ -29,8 +29,9 @@ const CAT_LABEL = { petition: 'Petition', mid1: 'Mid-1 marks', mid2: 'Mid-2 mark
 const STATUS = {
   pending: { label: 'Pending', color: 'var(--amber)' },
   under_review: { label: 'Under review', color: 'var(--violet)' },
-  resolved: { label: 'Resolved', color: 'var(--teal)' },
-  rejected: { label: 'Rejected', color: 'var(--rose)' },
+  answered: { label: 'Answered', color: 'var(--teal)' },
+  resolved: { label: 'Marks updated', color: 'var(--teal)' },
+  rejected: { label: 'Reviewed – no change', color: 'var(--text2)' },
 };
 const FIELDS = {
   mid: [['mcqs', 'MCQs'], ['q2', 'Q2'], ['q3', 'Q3'], ['q4', 'Q4'], ['q5', 'Q5'], ['bonus', 'Bonus'], ['bonusTotal', 'Bonus total'], ['total', 'Total']],
@@ -348,7 +349,7 @@ function Detail({ req, refresh, onAuthLost }) {
 
       <div className="pa-sec">
         <div className="pa-h">Your reply</div>
-        <textarea className="pa-ta" value={reply} onChange={(e) => setReply(e.target.value)} maxLength={2000} placeholder="Visible to the student. Writing a reply (or marking Resolved / Rejected) locks their entry." />
+        <textarea className="pa-ta" value={reply} onChange={(e) => setReply(e.target.value)} maxLength={2000} placeholder="Visible to the student. Writing a reply (or choosing a closing status: Answered, Marks updated, Reviewed – no change) locks their entry." />
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 10, flexWrap: 'wrap' }}>
           <select className="pa-sel" style={{ width: 160 }} value={status} onChange={(e) => setStatus(e.target.value)}>
             {Object.entries(STATUS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}

@@ -1,13 +1,13 @@
 // PATCH { action: 'save', status, reply } | { action: 'reopen' }
-//  save   -> sets status + reply. A written reply, or a final status
-//            (resolved / rejected), LOCKS the entry against further student
+//  save   -> sets status + reply. A written reply, or a closing status
+//            (answered / resolved = "Marks updated" / rejected = "Reviewed – no change"), LOCKS the entry against further student
 //            edits; "pending" / "under review" with no reply leave it open.
 //  reopen -> unlocks it and puts it back to pending so the student can edit.
 import { cookies } from 'next/headers';
 import { sbSelect, sbUpdate } from '../../../../../../lib/supabaseAdmin';
 import { readPortalAdmin, logAudit } from '../../../../../../lib/portalAuth';
 
-const STATUSES = ['pending', 'under_review', 'resolved', 'rejected'];
+const STATUSES = ['pending', 'under_review', 'answered', 'resolved', 'rejected'];
 
 export async function PATCH(req, { params }) {
   const admin = await readPortalAdmin(await cookies());
@@ -32,7 +32,7 @@ export async function PATCH(req, { params }) {
       const status = body.status;
       const reply = typeof body.reply === 'string' ? body.reply.trim().slice(0, 2000) : '';
       if (!STATUSES.includes(status)) return Response.json({ error: 'Pick a status.' }, { status: 400 });
-      const locked = reply !== '' || status === 'resolved' || status === 'rejected';
+      const locked = reply !== '' || ['answered', 'resolved', 'rejected'].includes(status);
       const patch = { status, locked, updated_at: now, admin_reply: reply || null };
       if (reply || locked) { patch.replied_by = admin.displayName; patch.replied_at = now; }
       const [u] = await sbUpdate('marks_requests', `id=eq.${id}`, patch);

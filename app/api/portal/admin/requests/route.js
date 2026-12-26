@@ -5,7 +5,7 @@ import { sbSelect } from '../../../../../lib/supabaseAdmin';
 import { COURSE_CODE } from '../../../../../lib/scheduleConfig';
 import { readPortalAdmin, CATEGORIES } from '../../../../../lib/portalAuth';
 
-const STATUSES = ['pending', 'under_review', 'resolved', 'rejected'];
+const STATUSES = ['pending', 'under_review', 'answered', 'resolved', 'rejected'];
 
 export async function GET(req) {
   const admin = await readPortalAdmin(await cookies());

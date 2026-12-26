@@ -39,8 +39,9 @@ const CAT_LABEL = Object.fromEntries(CATS.map((c) => [c.key, c.label]));
 const STATUS = {
   pending: { label: 'Pending', color: 'var(--amber)' },
   under_review: { label: 'Under review', color: 'var(--violet)' },
-  resolved: { label: 'Resolved', color: 'var(--teal)' },
-  rejected: { label: 'Rejected', color: 'var(--rose)' },
+  answered: { label: 'Answered', color: 'var(--teal)' },
+  resolved: { label: 'Marks updated', color: 'var(--teal)' },
+  rejected: { label: 'Reviewed – no change', color: 'var(--text2)' },
 };
 
 const post = (url, body) =>
