@@ -5,7 +5,6 @@ import Link from 'next/link';
 import Navbar from '../../../components/Navbar';
 import Footer from '../../../components/Footer';
 import ExamSeatingBox from '../ExamSeatingBox';
-import ExamResultsBox from '../ExamResultsBox';
 import CourseSidebar from '../CourseSidebar';
 import CourseTopBar from '../CourseTopBar';
 
@@ -204,9 +203,13 @@ export default function ExamsPage() {
         <span className="eyebrow">MATH 101 · Non-SSE Section · Fall 2026</span>
         <h1 style={{ fontSize: 'clamp(1.8rem,4vw,2.6rem)', margin: '6px 0 24px' }}>Exams</h1>
 
-        {/* RESULTS — top of the page now that marks are the main concern */}
-        <div className="exm-section">
-          <ExamResultsBox />
+        {/* MARKS PORTAL — replaces the old inline results box */}
+        <div className="exm-section card" style={{ padding: '22px 26px', borderColor: 'var(--teal)' }}>
+          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text)', marginBottom: '4px' }}>📊 Marks Portal</div>
+          <p style={{ fontSize: '.86rem', color: 'var(--text3)', margin: '0 0 14px' }}>
+            See your Midterm, Final and Webwork marks with question-wise breakdowns, and raise a concern if something looks wrong. Sign in with your LUMS ID and PIN.
+          </p>
+          <Link href="/courses/calc1-fa26/portal" className="btn" style={{ padding: '11px 22px', fontSize: '.82rem', display: 'inline-block' }}>Open Marks Portal →</Link>
         </div>
 
         {/* SEATING SEARCH (renders nothing while switched off) */}

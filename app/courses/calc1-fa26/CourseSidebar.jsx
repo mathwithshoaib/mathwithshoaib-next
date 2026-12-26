@@ -30,6 +30,7 @@ const NAV_ITEMS = [
   { href: '/courses/calc1-fa26', label: 'Course Home', key: 'home' },
   { href: '/courses/calc1-fa26/schedule', label: 'Weekly Schedule', key: 'schedule' },
   { href: '/courses/calc1-fa26/exams', label: 'Exams', key: 'exams' },
+  { href: '/courses/calc1-fa26/portal', label: 'Marks Portal', key: 'portal' },
   { href: '/courses/calc1-fa26/past-papers', label: 'Past Papers', key: 'past-papers' },
   { href: '/courses/calc1-fa26/announcements', label: 'Announcements', key: 'announcements' },
 ];
