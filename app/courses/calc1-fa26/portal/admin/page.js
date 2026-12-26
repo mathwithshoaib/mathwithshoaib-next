@@ -53,6 +53,7 @@ export default function PortalAdminPage() {
   const [admin, setAdmin] = useState(undefined); // undefined loading | null signed out | {…}
   const [settings, setSettings] = useState(null);
   const [tab, setTab] = useState('concerns');
+  const [statsOpen, setStatsOpen] = useState(false); // drawer state on narrower screens
 
   const loadMe = useCallback(async () => {
     try { const d = await api('/api/portal/admin/me'); setAdmin(d.admin); setSettings(d.settings); }
@@ -108,7 +109,26 @@ export default function PortalAdminPage() {
         .pa-sw { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
         .pa-log td { padding: 6px 10px 6px 0; font-size: .78rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); }
         .pa-detail { position: relative; }
-        .pa-detail::before { content: ''; position: absolute; left: -3px; top: 50%; width: 5px; height: 56px; margin-top: -28px; border-radius: 4px; background: var(--border2); }
+        .pa-shell { display: flex; align-items: flex-start; }
+        .pa-main { flex: 1; min-width: 0; }
+        .pa-stats-wrap { position: sticky; top: 0; align-self: flex-start; width: 350px; flex-shrink: 0; height: 100vh; border-left: 1px solid var(--border); background: var(--bg); }
+        .pa-stats-inner { height: 100%; overflow-y: auto; padding: 20px 18px 40px; }
+        .pa-handle { position: absolute; left: -3px; top: 50%; width: 5px; height: 56px; margin-top: -28px; border-radius: 4px; background: var(--border2); z-index: 2; }
+        .pa-stats-close, .pa-stats-fab, .pa-scrim { display: none; }
+        .pa-stats-wrap .st-tiles { grid-template-columns: repeat(2, 1fr); margin-bottom: 22px; }
+        .pa-stats-wrap .st-mod { grid-template-columns: 62px 1fr; gap: 6px 10px; }
+        .pa-stats-wrap .st-mod .st-num { grid-column: 1 / -1; text-align: left; }
+        .pa-stats-wrap .st-hist { height: 120px; gap: 5px; }
+        .pa-stats-wrap .st-lbl { gap: 5px; }
+        .pa-stats-wrap .st-sec { grid-template-columns: 96px 1fr 44px; }
+        @media (max-width: 1399px) {
+          .pa-stats-wrap { position: fixed; right: 0; top: 0; height: 100%; width: min(390px, 92vw); z-index: 60; transform: translateX(105%); transition: transform .25s ease; box-shadow: -10px 0 40px rgba(0,0,0,.28); }
+          .pa-stats-wrap.open { transform: none; }
+          .pa-handle { display: none; }
+          .pa-scrim { display: block; position: fixed; inset: 0; z-index: 59; background: rgba(0,0,0,.4); }
+          .pa-stats-fab { display: flex; align-items: center; position: fixed; right: 0; top: 45%; z-index: 55; padding: 12px 10px 12px 12px; border: 1px solid var(--border2); border-right: none; border-radius: 10px 0 0 10px; background: var(--bg2); color: var(--text); font-size: .78rem; font-family: var(--fm); cursor: pointer; box-shadow: -3px 3px 14px rgba(0,0,0,.2); writing-mode: vertical-rl; letter-spacing: .08em; }
+          .pa-stats-close { display: block; background: none; border: none; color: var(--amber); font-size: .84rem; cursor: pointer; padding: 0 0 12px; font-family: var(--fb); }
+        }
         .pa-back { display: none; background: none; border: none; color: var(--amber); font-size: .84rem; cursor: pointer; padding: 0 0 14px; font-family: var(--fb); }
         /* course stats */
         .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 26px; }
@@ -143,7 +163,6 @@ export default function PortalAdminPage() {
           .pa-body { grid-template-columns: 1fr; }
           .pa-rail, .pa-list { border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
           .pa-detail { padding: 20px 18px; max-width: none; }
-          .pa-detail::before { display: none; }
           .pa-body.has-sel .pa-rail, .pa-body.has-sel .pa-list { display: none; }
           .pa-body.has-sel .pa-back { display: block; }
           .pa-body:not(.has-sel) .pa-detail { border-top: 6px solid var(--bg2); }
@@ -173,7 +192,6 @@ export default function PortalAdminPage() {
           <>
             <div className="pa-tabs">
               <button className={`pa-tab${tab === 'concerns' ? ' on' : ''}`} onClick={() => setTab('concerns')}>Concerns</button>
-              <button className={`pa-tab${tab === 'stats' ? ' on' : ''}`} onClick={() => setTab('stats')}>Course stats</button>
               <button className={`pa-tab${tab === 'settings' ? ' on' : ''}`} onClick={() => setTab('settings')}>Settings &amp; data</button>
             </div>
             <div className="pa-who">{admin.displayName}<button className="pa-link" onClick={signOut}>Sign out</button></div>
@@ -184,9 +202,25 @@ export default function PortalAdminPage() {
 
       {admin === undefined && <div className="pa-empty">Loading…</div>}
       {admin === null && <Login onDone={loadMe} />}
-      {admin && tab === 'concerns' && <Concerns onAuthLost={() => setAdmin(null)} />}
-      {admin && tab === 'stats' && <div className="pa-wide" style={{ maxWidth: 1040 }}><CourseStats onAuthLost={() => setAdmin(null)} /></div>}
-      {admin && tab === 'settings' && settings && <SettingsTab settings={settings} reload={loadMe} onAuthLost={() => setAdmin(null)} />}
+      {admin && (
+        <div className="pa-shell">
+          <div className="pa-main">
+            {tab === 'concerns' && <Concerns onAuthLost={() => setAdmin(null)} />}
+            {tab === 'settings' && settings && <SettingsTab settings={settings} reload={loadMe} onAuthLost={() => setAdmin(null)} />}
+          </div>
+
+          {/* Stats column: fixed on the right on wide screens; a slide-out drawer (tab on the right edge) on tablets and phones. */}
+          {!statsOpen && <button type="button" className="pa-stats-fab" onClick={() => setStatsOpen(true)} aria-label="Open course stats">◂ Stats</button>}
+          {statsOpen && <div className="pa-scrim" onClick={() => setStatsOpen(false)} />}
+          <aside className={`pa-stats-wrap${statsOpen ? ' open' : ''}`}>
+            <div className="pa-handle" />
+            <div className="pa-stats-inner">
+              <button type="button" className="pa-stats-close" onClick={() => setStatsOpen(false)}>Close ▸</button>
+              <CourseStats compact onAuthLost={() => setAdmin(null)} />
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
@@ -277,7 +311,7 @@ function Concerns({ onAuthLost }) {
       </section>
 
       <section className="pa-detail">
-        {!sel ? <CourseStats compact onAuthLost={onAuthLost} /> : (
+        {!sel ? <div className="pa-empty">Select a concern to view it.</div> : (
           <>
             <button type="button" className="pa-back" onClick={() => setSelId(null)}>← All concerns</button>
             <Detail key={sel.id} req={sel} refresh={load} onAuthLost={onAuthLost} />
