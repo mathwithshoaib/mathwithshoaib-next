@@ -5,7 +5,7 @@ import { sbSelect, sbUpdate, sbRpc } from '../../../../../lib/supabaseAdmin';
 import { COURSE_CODE } from '../../../../../lib/scheduleConfig';
 import { verifyPasscode } from '../../../../../lib/scheduleAuth';
 import { normalizeId, MAX_PIN_ATTEMPTS, PIN_LOCKOUT_MINUTES } from '../../../../../lib/examResultsAuth';
-import { signStudentSession, studentCookieOptions, STUDENT_COOKIE } from '../../../../../lib/portalAuth';
+import { signStudentSession, studentCookieOptions, STUDENT_COOKIE, trackSignIn, trackFailure } from '../../../../../lib/portalAuth';
 
 export async function POST(req) {
   try {
@@ -23,6 +23,7 @@ export async function POST(req) {
     }
 
     if (!verifyPasscode(pin, pinRow.pin_hash, pinRow.pin_salt)) {
+      trackFailure();
       try {
         const r = await sbRpc('register_pin_failure', { p_course_code: COURSE_CODE, p_roll_number: id, p_max_attempts: MAX_PIN_ATTEMPTS, p_lockout_minutes: PIN_LOCKOUT_MINUTES });
         const until = r?.[0]?.pin_locked_until;
@@ -35,6 +36,7 @@ export async function POST(req) {
     }
 
     sbUpdate('student_pins', `course_code=eq.${COURSE_CODE}&roll_number=eq.${encodeURIComponent(id)}`, { pin_fail_attempts: 0 }).catch(() => {});
+    trackSignIn(id);
     const cookieStore = await cookies();
     cookieStore.set(STUDENT_COOKIE, signStudentSession(id), studentCookieOptions());
     return Response.json({ ok: true });

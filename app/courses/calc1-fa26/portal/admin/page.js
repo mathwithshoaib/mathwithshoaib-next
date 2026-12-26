@@ -346,6 +346,7 @@ function SettingsTab({ settings, reload, onAuthLost }) {
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [file, setFile] = useState(null);
   const [log, setLog] = useState([]);
+  const [stats, setStats] = useState(null);
 
   const toggle = async (key, value) => {
     setBusy(true); setMsg({ type: '', text: '' });
@@ -357,6 +358,16 @@ function SettingsTab({ settings, reload, onAuthLost }) {
     try { setLog((await api('/api/portal/admin/audit')).entries); } catch (ex) { if (ex.status === 401) onAuthLost(); }
   }, [onAuthLost]);
   useEffect(() => { loadLog(); }, [loadLog]);
+
+  const loadStats = useCallback(async () => {
+    try { setStats(await api('/api/portal/admin/stats')); } catch (ex) { if (ex.status === 401) onAuthLost(); }
+  }, [onAuthLost]);
+  useEffect(() => { loadStats(); }, [loadStats]);
+  const resetStats = async () => {
+    setBusy(true);
+    try { await api('/api/portal/admin/stats', { method: 'POST' }); await loadStats(); loadLog(); }
+    catch (ex) { if (ex.status === 401) onAuthLost(); else setMsg({ type: 'err', text: ex.message }); } finally { setBusy(false); }
+  };
 
   const importWw = async (e) => {
     e.preventDefault(); if (!file) return;
@@ -383,6 +394,26 @@ function SettingsTab({ settings, reload, onAuthLost }) {
             <input type="checkbox" checked={!!settings[k]} disabled={busy} onChange={(e) => toggle(k, e.target.checked)} />
           </div>
         ))}
+      </div>
+
+      <div className="pa-sec">
+        <div className="pa-h">Usage</div>
+        {!stats ? <div style={{ fontSize: '.82rem', color: 'var(--text3)' }}>Loading…</div> : (
+          <>
+            <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
+              {[['Unique students', stats.uniqueStudents], ['Total sign-ins', stats.signIns], ['Failed attempts', stats.failed]].map(([l, v]) => (
+                <div key={l}>
+                  <div style={{ fontFamily: 'var(--fm)', fontSize: '1.6rem', fontWeight: 700, color: 'var(--teal)' }}>{v}</div>
+                  <div style={{ fontSize: '.72rem', color: 'var(--text3)' }}>{l}</div>
+                </div>
+              ))}
+            </div>
+            <div style={{ fontSize: '.72rem', color: 'var(--text3)', margin: '10px 0' }}>
+              Failed = wrong PINs and failed first-visit identity checks.{stats.resetAt ? ` Counting since ${when(stats.resetAt)}.` : ''}
+            </div>
+            <button type="button" className="pa-btn ghost" disabled={busy} onClick={resetStats}>Reset counters</button>
+          </>
+        )}
       </div>
 
       <div className="pa-sec">
