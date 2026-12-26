@@ -116,6 +116,15 @@ export default function PortalPage() {
         .pt-reply-by { font-family: var(--fm); font-size: .66rem; color: var(--text3); margin-top: 6px; }
         .pt-readonly { font-size: .9rem; color: var(--text2); white-space: pre-wrap; line-height: 1.55; }
         .pt-redbox { margin: 10px 0 6px; padding: 14px 16px; border-radius: 8px; background: rgba(224,60,60,.14); border: 2px solid #e03c3c; color: #ff8a8a; font-size: .88rem; font-weight: 700; line-height: 1.5; }
+        @media (max-width: 560px) {
+          .pt-wrap { padding-left: 14px; padding-right: 14px; }
+          .pt-card { padding: 18px 16px; }
+          .pt-input, .pt-select { min-width: 0; width: 100%; }
+          .pt-row > .btn { width: 100%; }
+          .pt-mark-head { padding: 13px 14px; }
+          .pt-grid { padding: 0 14px 14px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+          .pt-req { padding: 14px; }
+        }
         [data-theme="light"] .pt-redbox { color: #b01818; background: rgba(224,60,60,.09); }
       `}</style>
 

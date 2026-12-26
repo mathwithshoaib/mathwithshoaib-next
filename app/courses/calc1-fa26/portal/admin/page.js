@@ -107,10 +107,63 @@ export default function PortalAdminPage() {
         .pa-wide { padding: 28px 30px; max-width: 760px; }
         .pa-sw { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
         .pa-log td { padding: 6px 10px 6px 0; font-size: .78rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); }
+        .pa-detail { position: relative; }
+        .pa-detail::before { content: ''; position: absolute; left: -3px; top: 50%; width: 5px; height: 56px; margin-top: -28px; border-radius: 4px; background: var(--border2); }
+        .pa-back { display: none; background: none; border: none; color: var(--amber); font-size: .84rem; cursor: pointer; padding: 0 0 14px; font-family: var(--fb); }
+        /* course stats */
+        .st-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 26px; }
+        .st-tile { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+        .st-tile b { display: block; font-family: var(--fm); font-size: 1.35rem; color: var(--teal); font-weight: 700; }
+        .st-tile span { font-size: .68rem; color: var(--text3); font-family: var(--fm); letter-spacing: .04em; text-transform: uppercase; }
+        .st-hist { display: flex; align-items: flex-end; gap: 8px; height: 150px; padding: 0 2px; }
+        .st-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+        .st-bar { width: 100%; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--teal), rgba(56,201,176,.35)); min-height: 2px; }
+        .st-col .c { font-family: var(--fm); font-size: .7rem; color: var(--text); margin-bottom: 3px; }
+        .st-lbl { display: flex; gap: 8px; margin-top: 6px; }
+        .st-lbl div { flex: 1; text-align: center; font-size: .62rem; color: var(--text3); font-family: var(--fm); min-width: 0; }
+        .st-mod { display: grid; grid-template-columns: 78px 1fr 118px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: .8rem; }
+        .st-track { position: relative; height: 18px; background: var(--bg2); border-radius: 9px; }
+        .st-rng { position: absolute; top: 7px; height: 4px; background: var(--border2); border-radius: 2px; }
+        .st-iqr { position: absolute; top: 3px; height: 12px; background: rgba(56,201,176,.45); border-radius: 4px; }
+        .st-mean { position: absolute; top: 0; width: 3px; height: 18px; background: var(--amber); border-radius: 2px; }
+        .st-med { position: absolute; top: 3px; width: 2px; height: 12px; background: var(--text); border-radius: 2px; opacity: .8; }
+        .st-num { font-family: var(--fm); font-size: .68rem; color: var(--text3); text-align: right; line-height: 1.4; }
+        .st-legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: .68rem; color: var(--text3); margin: 8px 0 0; }
+        .st-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+        .st-two { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+        .st-sec { display: grid; grid-template-columns: 120px 1fr 48px; gap: 10px; align-items: center; padding: 7px 0; font-size: .8rem; }
+        .st-prog { height: 10px; background: var(--bg2); border-radius: 5px; overflow: hidden; }
+        .st-prog > div { height: 100%; border-radius: 5px; background: var(--teal); }
+        .st-table { width: 100%; border-collapse: collapse; font-size: .78rem; }
+        .st-table th { text-align: right; font-family: var(--fm); font-size: .6rem; letter-spacing: .05em; text-transform: uppercase; color: var(--text3); padding: 6px 8px; border-bottom: 1px solid var(--border); font-weight: 400; }
+        .st-table th:first-child, .st-table td:first-child { text-align: left; }
+        .st-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); font-family: var(--fm); color: var(--text2); }
+        .st-scroll { overflow-x: auto; }
         @media (max-width: 1000px) {
           .pa-body { grid-template-columns: 1fr; }
           .pa-rail, .pa-list { border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
-          .pa-detail { padding: 20px 18px; }
+          .pa-detail { padding: 20px 18px; max-width: none; }
+          .pa-detail::before { display: none; }
+          .pa-body.has-sel .pa-rail, .pa-body.has-sel .pa-list { display: none; }
+          .pa-body.has-sel .pa-back { display: block; }
+          .pa-body:not(.has-sel) .pa-detail { border-top: 6px solid var(--bg2); }
+          .pa-rail { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; padding: 16px; }
+          .pa-rail .pa-h { grid-column: 1 / -1; }
+          .pa-rail > *:not(.pa-cat):not(.pa-h) { grid-column: 1 / -1; }
+          .pa-list { max-height: 60vh; }
+          .st-two { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+          .pa-top { padding: 10px 14px; gap: 8px; }
+          .pa-tab { padding: 6px 9px; font-size: .78rem; }
+          .pa-wide { padding: 18px 14px; }
+          .pa-detail { padding: 16px 14px; }
+          .st-mod { grid-template-columns: 62px 1fr; }
+          .st-mod .st-num { grid-column: 1 / -1; text-align: left; }
+          .st-sec { grid-template-columns: 96px 1fr 44px; }
+          .st-hist { height: 120px; }
+          .pa-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+          .pa-sw { gap: 10px; }
         }
       `}</style>
 
@@ -120,6 +173,7 @@ export default function PortalAdminPage() {
           <>
             <div className="pa-tabs">
               <button className={`pa-tab${tab === 'concerns' ? ' on' : ''}`} onClick={() => setTab('concerns')}>Concerns</button>
+              <button className={`pa-tab${tab === 'stats' ? ' on' : ''}`} onClick={() => setTab('stats')}>Course stats</button>
               <button className={`pa-tab${tab === 'settings' ? ' on' : ''}`} onClick={() => setTab('settings')}>Settings &amp; data</button>
             </div>
             <div className="pa-who">{admin.displayName}<button className="pa-link" onClick={signOut}>Sign out</button></div>
@@ -131,6 +185,7 @@ export default function PortalAdminPage() {
       {admin === undefined && <div className="pa-empty">Loading…</div>}
       {admin === null && <Login onDone={loadMe} />}
       {admin && tab === 'concerns' && <Concerns onAuthLost={() => setAdmin(null)} />}
+      {admin && tab === 'stats' && <div className="pa-wide" style={{ maxWidth: 1040 }}><CourseStats onAuthLost={() => setAdmin(null)} /></div>}
       {admin && tab === 'settings' && settings && <SettingsTab settings={settings} reload={loadMe} onAuthLost={() => setAdmin(null)} />}
     </div>
   );
@@ -182,7 +237,7 @@ function Concerns({ onAuthLost }) {
   const sel = data.requests.find((r) => r.id === selId) || null;
 
   return (
-    <div className="pa-body">
+    <div className={`pa-body${sel ? ' has-sel' : ''}`}>
       <aside className="pa-rail">
         <div className="pa-h">Category</div>
         {CATS.map((c) => {
@@ -222,7 +277,12 @@ function Concerns({ onAuthLost }) {
       </section>
 
       <section className="pa-detail">
-        {!sel ? <div className="pa-empty">Select a concern to view it.</div> : <Detail key={sel.id} req={sel} refresh={load} onAuthLost={onAuthLost} />}
+        {!sel ? <CourseStats compact onAuthLost={onAuthLost} /> : (
+          <>
+            <button type="button" className="pa-back" onClick={() => setSelId(null)}>← All concerns</button>
+            <Detail key={sel.id} req={sel} refresh={load} onAuthLost={onAuthLost} />
+          </>
+        )}
       </section>
     </div>
   );
@@ -469,6 +529,148 @@ function SettingsTab({ settings, reload, onAuthLost }) {
             </tbody>
           </table>
         )}
+      </div>
+    </div>
+  );
+}
+
+/* ─── course stats (live; right-hand pane when no concern is open) ── */
+const fmt = (x, d = 1) => (x === null || x === undefined ? '—' : Number(x).toFixed(d).replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1'));
+
+function CourseStats({ compact, onAuthLost }) {
+  const [d, setD] = useState(null);
+  const [err, setErr] = useState('');
+  const load = useCallback(async () => {
+    setErr('');
+    try { setD(await api('/api/portal/admin/course-stats')); }
+    catch (ex) { if (ex.status === 401) onAuthLost(); else setErr(ex.message); }
+  }, [onAuthLost]);
+  useEffect(() => { load(); }, [load]);
+
+  if (err) return <div className="pa-msg err">{err}</div>;
+  if (!d) return <div className="pa-empty">Loading course stats…</div>;
+
+  const o = d.overall;
+  const maxBand = Math.max(1, ...d.bands.map((b) => b.count));
+  const pct = (v, max) => `${Math.max(0, Math.min(100, (v / max) * 100))}%`;
+  const bandsOrdered = [...d.bands].reverse(); // low → high, left → right
+  const adoption = d.enrolled ? Math.round((d.usage.uniqueStudents / d.enrolled) * 100) : 0;
+  const filedPct = d.enrolled ? Math.round((d.concerns.students / d.enrolled) * 100) : 0;
+  const catLabels = { petition: 'Petitions', mid1: 'Mid-1', mid2: 'Mid-2', final: 'Final', webwork: 'Webwork', zambeel: 'Zambeel', other: 'Others' };
+  const maxCat = Math.max(1, ...Object.values(d.concerns.byCategory));
+
+  return (
+    <div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginBottom: 14 }}>
+        <div>
+          <h2 style={{ fontSize: '1.15rem', margin: 0 }}>Course statistics</h2>
+          <div style={{ fontSize: '.74rem', color: 'var(--text3)', marginTop: 3 }}>Live from the marks tables · {d.enrolled} enrolled · absent students left out of each exam</div>
+        </div>
+        <button className="pa-link" onClick={load}>Refresh</button>
+      </div>
+
+      <div className="st-tiles">
+        <div className="st-tile"><b>{fmt(o.mean)}%</b><span>Course mean</span></div>
+        <div className="st-tile"><b>{fmt(o.median)}%</b><span>Median</span></div>
+        <div className="st-tile"><b>{fmt(o.sd)}%</b><span>Std deviation</span></div>
+        <div className="st-tile"><b>{fmt(o.max)}%</b><span>Highest</span></div>
+        <div className="st-tile"><b>{fmt(o.min)}%</b><span>Lowest</span></div>
+        <div className="st-tile"><b>{o.n}</b><span>Sat all 3 exams</span></div>
+      </div>
+
+      <div className="pa-sec">
+        <div className="pa-h">How the class is spread — overall %</div>
+        <div className="st-hist">
+          {bandsOrdered.map((b) => (
+            <div className="st-col" key={b.label} title={`${b.label}: ${b.count} students (${b.share}%)`}>
+              <div className="c">{b.count}</div>
+              <div className="st-bar" style={{ height: `${(b.count / maxBand) * 100}%` }} />
+            </div>
+          ))}
+        </div>
+        <div className="st-lbl">{bandsOrdered.map((b) => <div key={b.label}>{b.label.replace('Below 40', '<40').replace(' and above', '+')}</div>)}</div>
+        <div style={{ fontSize: '.7rem', color: 'var(--text3)', marginTop: 8 }}>Overall = (Mid-1 + Mid-2 + Final + Webwork) ÷ {o.outOf}, students who sat all three exams. Middle half of the class: {fmt(o.q1)}–{fmt(o.q3)}%.</div>
+      </div>
+
+      <div className="pa-sec">
+        <div className="pa-h">By module</div>
+        {d.modules.map((m) => (
+          <div className="st-mod" key={m.key}>
+            <div><b style={{ color: 'var(--text)' }}>{m.label}</b><div style={{ fontSize: '.64rem', color: 'var(--text3)' }}>/ {m.outOf} · n={m.n}</div></div>
+            <div className="st-track" title={`Range ${fmt(m.min)}–${fmt(m.max)} · middle half ${fmt(m.q1)}–${fmt(m.q3)} · mean ${fmt(m.mean, 2)} · median ${fmt(m.median, 2)}`}>
+              <div className="st-rng" style={{ left: pct(m.min, m.outOf), width: `calc(${pct(m.max, m.outOf)} - ${pct(m.min, m.outOf)})` }} />
+              <div className="st-iqr" style={{ left: pct(m.q1, m.outOf), width: `calc(${pct(m.q3, m.outOf)} - ${pct(m.q1, m.outOf)})` }} />
+              <div className="st-med" style={{ left: pct(m.median, m.outOf) }} />
+              <div className="st-mean" style={{ left: pct(m.mean, m.outOf) }} />
+            </div>
+            <div className="st-num">mean {fmt(m.mean, 2)} · med {fmt(m.median, 2)}<br />sd {fmt(m.sd, 2)} · {fmt(m.min)}–{fmt(m.max)}</div>
+          </div>
+        ))}
+        <div className="st-legend">
+          <span><i style={{ background: 'var(--border2)' }} />lowest–highest</span>
+          <span><i style={{ background: 'rgba(56,201,176,.45)' }} />middle half</span>
+          <span><i style={{ background: 'var(--amber)' }} />mean</span>
+          <span><i style={{ background: 'var(--text)', opacity: .8 }} />median</span>
+        </div>
+      </div>
+
+      <div className={compact ? '' : 'st-two'}>
+        <div className="pa-sec">
+          <div className="pa-h">By section — overall %</div>
+          {d.sections.map((s) => (
+            <div className="st-sec" key={s.section}>
+              <div><b style={{ color: 'var(--text)' }}>Section {s.section}</b><div style={{ fontSize: '.64rem', color: 'var(--text3)' }}>{s.name} · {s.enrolled}</div></div>
+              <div className="st-prog"><div style={{ width: `${s.overall.mean || 0}%` }} /></div>
+              <div style={{ fontFamily: 'var(--fm)', fontSize: '.74rem', textAlign: 'right' }}>{fmt(s.overall.mean)}</div>
+            </div>
+          ))}
+          <div className="st-scroll" style={{ marginTop: 12 }}>
+            <table className="st-table">
+              <thead><tr><th>Sec</th><th>Mean</th><th>Median</th><th>SD</th><th>High</th><th>Low</th></tr></thead>
+              <tbody>
+                {d.sections.map((s) => (
+                  <tr key={s.section}><td>{s.section}</td><td>{fmt(s.overall.mean)}</td><td>{fmt(s.overall.median)}</td><td>{fmt(s.overall.sd)}</td><td>{fmt(s.overall.max)}</td><td>{fmt(s.overall.min)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="st-scroll" style={{ marginTop: 14 }}>
+            <table className="st-table">
+              <thead><tr><th>Mean by</th><th>Mid-1/50</th><th>Mid-2/50</th><th>WW/10</th><th>Final/80</th></tr></thead>
+              <tbody>
+                {d.sections.map((s) => (
+                  <tr key={s.section}><td>Sec {s.section}</td><td>{fmt(s.means.mid1, 2)}</td><td>{fmt(s.means.mid2, 2)}</td><td>{fmt(s.means.webwork, 2)}</td><td>{fmt(s.means.final, 2)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="pa-sec">
+          <div className="pa-h">Portal activity</div>
+          <div className="st-sec" style={{ gridTemplateColumns: '120px 1fr 56px' }}>
+            <div>Signed in</div>
+            <div className="st-prog"><div style={{ width: `${adoption}%`, background: 'var(--violet)' }} /></div>
+            <div style={{ fontFamily: 'var(--fm)', fontSize: '.74rem', textAlign: 'right' }}>{d.usage.uniqueStudents}</div>
+          </div>
+          <div className="st-sec" style={{ gridTemplateColumns: '120px 1fr 56px' }}>
+            <div>Filed a concern</div>
+            <div className="st-prog"><div style={{ width: `${filedPct}%`, background: 'var(--amber)' }} /></div>
+            <div style={{ fontFamily: 'var(--fm)', fontSize: '.74rem', textAlign: 'right' }}>{d.concerns.students}</div>
+          </div>
+          <div style={{ fontSize: '.7rem', color: 'var(--text3)', margin: '4px 0 14px' }}>{adoption}% of the class has signed in · {filedPct}% has filed a concern · {d.concerns.open} still open</div>
+          <div className="pa-h" style={{ marginTop: 18 }}>Concerns by category ({d.concerns.total})</div>
+          {Object.keys(catLabels).map((k) => {
+            const n = d.concerns.byCategory[k] || 0;
+            return (
+              <div className="st-sec" key={k} style={{ gridTemplateColumns: '90px 1fr 36px', padding: '5px 0' }}>
+                <div>{catLabels[k]}</div>
+                <div className="st-prog"><div style={{ width: `${(n / maxCat) * 100}%`, background: 'var(--rose)', opacity: .75 }} /></div>
+                <div style={{ fontFamily: 'var(--fm)', fontSize: '.74rem', textAlign: 'right' }}>{n}</div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
