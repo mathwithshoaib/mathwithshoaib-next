@@ -268,6 +268,26 @@ function Detail({ req, refresh, onAuthLost }) {
 
   const m = stud?.marks?.[target];
 
+  // Replacement suggestion for a petition: Mid-1 ← Mid-2 marks, Mid-2 ← Mid-1
+  // marks, Final ← average of the two midterm totals. Only FILLS the boxes
+  // (amber = unsaved); nothing is written until "Correct marks" is clicked.
+  const mt = (c) => { const x = stud?.marks?.[c]; return x ? Number(x.bonusTotal ?? x.total) : NaN; };
+  const suggestion = (() => {
+    if (!stud || !m) return null;
+    if (target === 'mid1' && stud.marks.mid2) return { label: 'Suggest: use Mid-2 marks', fill: () => {
+      const o = stud.marks.mid2; const n = {};
+      for (const [k] of FIELDS.mid) { const v = o[k] ?? ''; if (String(v) !== String(m[k] ?? '')) n[k] = String(v); }
+      return n; } };
+    if (target === 'mid2' && stud.marks.mid1) return { label: 'Suggest: use Mid-1 marks', fill: () => {
+      const o = stud.marks.mid1; const n = {};
+      for (const [k] of FIELDS.mid) { const v = o[k] ?? ''; if (String(v) !== String(m[k] ?? '')) n[k] = String(v); }
+      return n; } };
+    if (target === 'final' && Number.isFinite(mt('mid1')) && Number.isFinite(mt('mid2'))) return { label: 'Suggest: average of Mid-1 & Mid-2', fill: () => {
+      const avg = String(Math.round(((mt('mid1') + mt('mid2')) / 2) * 100) / 100);
+      return String(m.total ?? '') === avg ? {} : { total: avg }; } };
+    return null;
+  })();
+
   return (
     <>
       <div className="pa-sec">
@@ -318,6 +338,7 @@ function Detail({ req, refresh, onAuthLost }) {
               })}
             </div>
             <div style={{ marginTop: 12, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              {suggestion && <button className="pa-btn ghost" type="button" disabled={busy} onClick={() => { setEdits(suggestion.fill()); setMsg({ type: 'ok', text: 'Suggested marks filled in — review them, then click Correct marks to save.' }); }}>{suggestion.label}</button>}
               <button className="pa-btn ghost" disabled={busy || !Object.keys(edits).length} onClick={saveMarks}>Correct marks</button>
               <span style={{ fontSize: '.72rem', color: 'var(--text3)' }}>Edits go straight to the database and are logged with old → new values. Totals are not recalculated — edit Total too.</span>
             </div>
