@@ -234,6 +234,10 @@ function Detail({ req, refresh, onAuthLost }) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState({ type: '', text: '' });
   const [edits, setEdits] = useState({});
+  const isMarkCat = ['mid1', 'mid2', 'final', 'webwork'].includes(req.category);
+  // Petition / Zambeel / Others aren't tied to one exam, so staff pick which marks to correct.
+  const [pick, setPick] = useState('final');
+  const target = isMarkCat ? req.category : pick;
 
   const fail = (ex) => { if (ex.status === 401) onAuthLost(); else setMsg({ type: 'err', text: ex.message }); };
 
@@ -257,13 +261,12 @@ function Detail({ req, refresh, onAuthLost }) {
     if (!Object.keys(edits).length) return;
     setBusy(true); setMsg({ type: '', text: '' });
     try {
-      await api('/api/portal/admin/marks', { method: 'PATCH', body: { roll: req.roll_number, category: req.category, changes: edits } });
+      await api('/api/portal/admin/marks', { method: 'PATCH', body: { roll: req.roll_number, category: target, changes: edits } });
       setEdits({}); setMsg({ type: 'ok', text: 'Marks corrected (logged).' }); await loadStudent();
     } catch (ex) { fail(ex); } finally { setBusy(false); }
   };
 
-  const m = stud?.marks?.[req.category];
-  const editable = ['mid1', 'mid2', 'final', 'webwork'].includes(req.category);
+  const m = stud?.marks?.[target];
 
   return (
     <>
@@ -283,45 +286,44 @@ function Detail({ req, refresh, onAuthLost }) {
         <div className="pa-box">{req.message}</div>
       </div>
 
-      {editable && (
-        <div className="pa-sec">
-          <div className="pa-h">Recorded marks — {CAT_LABEL[req.category]}</div>
-          {!stud && <div style={{ fontSize: '.84rem', color: 'var(--text3)' }}>Loading…</div>}
-          {stud && !m && <div style={{ fontSize: '.84rem', color: 'var(--rose)' }}>No marks on record for this student in this category.</div>}
-          {m && (
-            <>
-              <div className="pa-grid">
-                {fieldsFor(req.category).map(([k, label]) => {
-                  const cur = m[k] ?? '';
-                  return (
-                    <div key={k}>
-                      <label>{label}</label>
-                      <input className="pa-in" value={edits[k] ?? cur} placeholder="—" onChange={(e) => {
-                        const v = e.target.value;
-                        setEdits((s) => { const n = { ...s }; if (String(v) === String(cur)) delete n[k]; else n[k] = v; return n; });
-                      }} style={edits[k] !== undefined ? { borderColor: 'var(--amber)' } : undefined} />
-                    </div>
-                  );
-                })}
-              </div>
-              <div style={{ marginTop: 12, display: 'flex', gap: 10, alignItems: 'center' }}>
-                <button className="pa-btn ghost" disabled={busy || !Object.keys(edits).length} onClick={saveMarks}>Correct marks</button>
-                <span style={{ fontSize: '.72rem', color: 'var(--text3)' }}>Edits are written straight to the database and logged with old → new values. Totals are not recalculated — edit Total too.</span>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {!editable && stud && (
-        <div className="pa-sec">
-          <div className="pa-h">Student's recorded marks</div>
-          <div style={{ fontSize: '.86rem', color: 'var(--text2)', display: 'flex', gap: 22, flexWrap: 'wrap' }}>
-            {['mid1', 'mid2', 'final'].map((c) => <span key={c}>{CAT_LABEL[c].replace(' marks', '')}: <b style={{ color: 'var(--text)' }}>{stud.marks[c] ? (stud.marks[c].bonusTotal ?? stud.marks[c].total) : '—'}</b></span>)}
-            <span>Webwork: <b style={{ color: 'var(--text)' }}>{stud.marks.webwork ? stud.marks.webwork.total : '—'}</b></span>
+      <div className="pa-sec">
+        <div className="pa-h">{isMarkCat ? `Recorded marks — ${CAT_LABEL[req.category]}` : 'Recorded marks — pick which to view or correct'}</div>
+        {!isMarkCat && (
+          <div style={{ display: 'flex', gap: 6, marginBottom: 12, flexWrap: 'wrap' }}>
+            {['mid1', 'mid2', 'final', 'webwork'].map((c) => (
+              <button key={c} type="button" className={`pa-btn${pick === c ? '' : ' ghost'}`} style={{ padding: '5px 13px', fontSize: '.76rem' }}
+                onClick={() => { setPick(c); setEdits({}); setMsg({ type: '', text: '' }); }}>
+                {CAT_LABEL[c].replace(' marks', '')}
+                {stud?.marks?.[c] ? ` · ${c === 'webwork' ? stud.marks[c].total : (stud.marks[c].bonusTotal ?? stud.marks[c].total)}` : ''}
+              </button>
+            ))}
           </div>
-        </div>
-      )}
+        )}
+        {!stud && <div style={{ fontSize: '.84rem', color: 'var(--text3)' }}>Loading…</div>}
+        {stud && !m && <div style={{ fontSize: '.84rem', color: 'var(--rose)' }}>No marks on record for this student in {CAT_LABEL[target]}. (Add a missing row through the exam-results importer.)</div>}
+        {m && (
+          <>
+            <div className="pa-grid">
+              {fieldsFor(target).map(([k, label]) => {
+                const cur = m[k] ?? '';
+                return (
+                  <div key={k}>
+                    <label>{label}</label>
+                    <input className="pa-in" value={edits[k] ?? cur} placeholder="—" onChange={(e) => {
+                      const v = e.target.value;
+                      setEdits((st) => { const n = { ...st }; if (String(v) === String(cur)) delete n[k]; else n[k] = v; return n; });
+                    }} style={edits[k] !== undefined ? { borderColor: 'var(--amber)' } : undefined} />
+                  </div>
+                );
+              })}
+            </div>
+            <div style={{ marginTop: 12, display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+              <button className="pa-btn ghost" disabled={busy || !Object.keys(edits).length} onClick={saveMarks}>Correct marks</button>
+              <span style={{ fontSize: '.72rem', color: 'var(--text3)' }}>Edits go straight to the database and are logged with old → new values. Totals are not recalculated — edit Total too.</span>
+            </div>
+          </>
+        )}
+      </div>
 
       <div className="pa-sec">
         <div className="pa-h">Your reply</div>
