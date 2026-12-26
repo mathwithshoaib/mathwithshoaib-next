@@ -106,6 +106,10 @@ export default function PortalAdminPage() {
         .pa-msg.ok { background: var(--teal-lt); color: var(--teal); border: 1px solid var(--teal); }
         .pa-empty { padding: 60px 24px; color: var(--text3); font-size: .88rem; text-align: center; }
         .pa-wide { padding: 28px 30px; max-width: 760px; }
+        .pa-set { display: flex; gap: 48px; padding: 28px 30px; align-items: flex-start; }
+        .pa-set-left { flex: 0 0 400px; max-width: 100%; min-width: 0; }
+        .pa-set-mid { flex: 1; min-width: 0; display: flex; justify-content: center; }
+        .pa-set-mid > .pa-sec { width: 100%; max-width: 760px; }
         .pa-sw { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: .88rem; }
         .pa-log td { padding: 6px 10px 6px 0; font-size: .78rem; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text2); }
         .pa-detail { position: relative; }
@@ -160,6 +164,8 @@ export default function PortalAdminPage() {
         .st-table td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--border); font-family: var(--fm); color: var(--text2); }
         .st-scroll { overflow-x: auto; }
         @media (max-width: 1000px) {
+          .pa-set { flex-direction: column; gap: 8px; }
+          .pa-set-left { flex-basis: auto; width: 100%; }
           .pa-body { grid-template-columns: 1fr; }
           .pa-rail, .pa-list { border-right: none; border-bottom: 1px solid var(--border); max-height: none; }
           .pa-detail { padding: 20px 18px; max-width: none; }
@@ -176,6 +182,7 @@ export default function PortalAdminPage() {
           .pa-top { padding: 10px 14px; gap: 8px; }
           .pa-tab { padding: 6px 9px; font-size: .78rem; }
           .pa-wide { padding: 18px 14px; }
+          .pa-set { padding: 18px 14px; }
           .pa-detail { padding: 16px 14px; }
           .st-mod { grid-template-columns: 62px 1fr; }
           .st-mod .st-num { grid-column: 1 / -1; text-align: left; }
@@ -502,8 +509,11 @@ function SettingsTab({ settings, reload, onAuthLost }) {
     ['showFinal', 'Show Final marks'], ['showWebwork', 'Show Webwork marks'],
   ];
 
+  const showDetails = (d) => (d ? Object.entries(d).map(([k, v]) => `${k}: ${v === null ? '—' : v}`).join(' · ') : '');
+
   return (
-    <div className="pa-wide">
+    <div className="pa-set">
+      <div className="pa-set-left">
       <div className="pa-sec">
         <div className="pa-h">What students see</div>
         {rows.map(([k, label, hint]) => (
@@ -561,7 +571,9 @@ function SettingsTab({ settings, reload, onAuthLost }) {
         </p>
         {msg.text && <div className={`pa-msg ${msg.type}`}>{msg.text}</div>}
       </div>
+      </div>
 
+      <div className="pa-set-mid">
       <div className="pa-sec">
         <div className="pa-h">Recent activity</div>
         {log.length === 0 ? <div style={{ fontSize: '.82rem', color: 'var(--text3)' }}>Nothing yet.</div> : (
@@ -572,12 +584,13 @@ function SettingsTab({ settings, reload, onAuthLost }) {
                   <td style={{ whiteSpace: 'nowrap', color: 'var(--text3)' }}>{when(l.created_at)}</td>
                   <td><b style={{ color: 'var(--text)' }}>{l.admin_username}</b></td>
                   <td>{l.action}</td>
-                  <td>{l.target}{l.details ? ` · ${JSON.stringify(l.details)}` : ''}</td>
+                  <td>{l.target}{l.details ? <span style={{ color: 'var(--text3)' }}> · {showDetails(l.details)}</span> : null}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
+      </div>
       </div>
     </div>
   );
